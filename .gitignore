@@ -9,3 +9,6 @@ dist
 videos/*.mp4
 videos/*.mov
 videos/*.webm
+
+.vercel
+.env*
