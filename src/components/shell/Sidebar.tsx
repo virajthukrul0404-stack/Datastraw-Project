@@ -1,4 +1,4 @@
-import { Building2, Cpu, Layers, Moon, PanelLeftClose, PanelLeftOpen, RotateCcw, Sun, Tag, User } from 'lucide-react';
+import { ArrowLeft, Building2, Cpu, Layers, Moon, PanelLeftClose, PanelLeftOpen, RotateCcw, Sun, Tag, User } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { SPRINGS } from '../../motion/presets';
@@ -25,14 +25,15 @@ export function Sidebar() {
   const theme = useRosterStore((s) => s.theme);
   const toggleTheme = useRosterStore((s) => s.toggleTheme);
   const resetToSampleData = useRosterStore((s) => s.resetToSampleData);
+  const setAppStage = useRosterStore((s) => s.setAppStage);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   return (
     <motion.aside className={styles.sidebar} initial={false} animate={{ width: sidebarCollapsed ? 56 : 232 }} transition={SPRINGS.smooth} aria-label="Workspace navigation">
       <div className={styles.header}>
         <div className={styles.brand}>
-          <span className={styles.mark}>G</span>
-          {!sidebarCollapsed && <div className={styles.brandText}><span className={styles.brandTitle}>Graphite</span><span className={styles.brandSub}>Smart Roster</span></div>}
+          <span className={styles.mark}>V</span>
+          {!sidebarCollapsed && <div className={styles.brandText}><span className={styles.brandTitle}>VIRK</span><span className={styles.brandSub}>Smart Roster</span></div>}
         </div>
         <button type="button" className={styles.iconBtn} onClick={toggleSidebar} aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
           {sidebarCollapsed ? <PanelLeftOpen size={15} /> : <PanelLeftClose size={15} />}
@@ -92,9 +93,13 @@ export function Sidebar() {
       </div>
 
       <div className={styles.footer}>
+        <button type="button" className={styles.footerBtn} onClick={() => setAppStage('landing')}>
+          <ArrowLeft size={14} />
+          {!sidebarCollapsed && <span>Landing Page</span>}
+        </button>
         <button type="button" className={styles.footerBtn} onClick={toggleTheme}>
           {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
-          {!sidebarCollapsed && <span>{theme === 'dark' ? 'Light Graphite' : 'Dark Graphite'}</span>}
+          {!sidebarCollapsed && <span>{theme === 'dark' ? 'Light VIRK' : 'Dark VIRK'}</span>}
         </button>
         <button type="button" className={styles.footerBtn} onClick={resetToSampleData}>
           <RotateCcw size={14} />

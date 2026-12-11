@@ -1,0 +1,121 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #0b0b0c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0b0b0c;
+}
+
+.topBar {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.brandBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: rgba(11, 11, 12, 0.72);
+  border: 1px solid #2a2a2d;
+  backdrop-filter: blur(12px);
+  color: #f5f5f7;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.markGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 4px);
+  gap: 2px;
+}
+
+.markGrid span {
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: #ffffff;
+}
+
+.markGrid span:nth-child(5) {
+  background: transparent;
+  outline: 1px solid #8e8e93;
+  outline-offset: -1px;
+}
+
+.bottomBar {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ctrlBtn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 7px;
+  border: 1px solid #2a2a2d;
+  background: rgba(20, 20, 21, 0.85);
+  backdrop-filter: blur(12px);
+  color: #f5f5f7;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.ctrlBtn:hover {
+  background: #1c1c1e;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.skipBtn {
+  background: #ffffff;
+  color: #0b0b0c;
+  border-color: #ffffff;
+}
+
+.skipBtn:hover {
+  background: #e5e5ea;
+  border-color: #e5e5ea;
+}
+
+.progressTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.progressFill {
+  height: 100%;
+  background: #ffffff;
+  transition: width 120ms linear;
+}

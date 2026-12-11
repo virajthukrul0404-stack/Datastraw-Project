@@ -66,10 +66,10 @@ export function Toolbar() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `graphite-roster-${month}.csv`;
+    a.download = `virk-roster-${month}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    addToast('Exported roster CSV', `graphite-roster-${month}.csv`);
+    addToast('Exported roster CSV', `virk-roster-${month}.csv`);
   };
 
   const statusLabel = roster.status === 'published' ? 'Published' : roster.status === 'pod_approved' ? 'Pod Approved' : 'Draft';

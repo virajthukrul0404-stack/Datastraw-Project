@@ -39,7 +39,7 @@ export function CommandPalette() {
       { id: 'act-sim', label: 'Open Simulate leave', meta: 'Action', run: () => setSimulateLeaveOpen(true) },
       { id: 'act-data', label: 'Open Data manager', meta: 'Action', run: () => setDataManagerOpen(true) },
       { id: 'act-how', label: 'Toggle How it works guide', meta: 'Guide', run: () => setHowItWorksOpen(true) },
-      { id: 'act-theme', label: 'Toggle Dark / Light Graphite theme', meta: 'Theme', run: () => toggleTheme() },
+      { id: 'act-theme', label: 'Toggle Dark / Light VIRK theme', meta: 'Theme', run: () => toggleTheme() },
     ];
     for (const emp of employees) actions.push({ id: `emp-${emp.id}`, label: emp.name, meta: `Employee · ${emp.role}`, run: () => { setSelectedEmployeeId(emp.id); setActiveView('employee'); } });
     for (const brand of brands) actions.push({ id: `brand-${brand.id}`, label: brand.name, meta: 'Brand coverage', run: () => jumpToTarget({ brandId: brand.id }) });

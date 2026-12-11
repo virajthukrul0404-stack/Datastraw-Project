@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Roster: a roster that never hides a gap</title>
+<meta name="description" content="Deterministic, explainable monthly rostering for multi-brand operations teams. Every coverage gap is flagged, explained and fixable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0C;--s:#141415;--r:#1C1C1E;--h:#2A2A2D;--mu:#8E8E93;--t2:#B4B4B8;--tx:#F5F5F7;--sp:cubic-bezier(.22,1,.36,1);--hatch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 6L6 0' stroke='%238E8E93' stroke-width='1'/%3E%3C/svg%3E");--dots:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Ccircle cx='2' cy='2' r='.8' fill='%238E8E93'/%3E%3C/svg%3E");color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 15px/1.6 Geist,-apple-system,"SF Pro Text","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.m{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;height:68px;border-bottom:1px solid var(--h)}
+nav .links{display:flex;gap:28px;align-items:center;color:var(--t2);font-size:14px}
+nav .links a:hover{color:#fff}
+.logo{font-weight:600;letter-spacing:-.02em;display:flex;gap:10px;align-items:center}
+.logo i{display:grid;grid-template-columns:repeat(3,5px);gap:2px}
+.logo i b{width:5px;height:5px;background:#fff;border-radius:1px}.logo i b:nth-child(5){background:transparent;outline:1px solid var(--mu);outline-offset:-1px}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:7px;font-weight:500;font-size:14px;transition:transform .22s var(--sp),background .22s}
+.btn.p{background:#fff;color:#000}.btn.g{border:1px solid var(--h);color:var(--tx)}
+.btn:hover{transform:translateY(-1px)}.btn.g:hover{background:var(--r)}.btn:active{transform:scale(.97)}
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:56px;padding:88px 0 96px;align-items:center}
+h1{font-size:clamp(38px,5vw,58px);line-height:1.04;letter-spacing:-.035em;font-weight:600}
+.lead{color:var(--t2);margin:22px 0 32px;max-width:440px;font-size:17px;line-height:1.55}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:32px;margin-top:44px;color:var(--mu);font-size:13px}
+.facts b{display:block;color:var(--tx);font-size:24px;font-weight:500;letter-spacing:-.02em}
+/* demo window */
+.win{background:var(--s);border:1px solid var(--h);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--h);font-size:12px;color:var(--mu)}
+.sum{display:flex;gap:18px}.sum span{display:flex;gap:6px;align-items:center}
+.roll{display:inline-block;height:1.3em;overflow:hidden;line-height:1.3em;color:var(--tx);font-weight:500}
+.roll em{display:block;font-style:normal;transition:transform .5s var(--sp)}
+.scroll{overflow-x:auto;padding:12px 12px 4px}
+.g{display:grid;grid-template-columns:112px repeat(14,minmax(24px,1fr));min-width:480px;align-items:center}
+.nm{font-size:12px;line-height:1.25;padding-right:6px}.nm small{display:block;color:var(--mu);font-size:11px}
+.dh{font-size:10px;color:var(--mu);text-align:center;padding-bottom:6px}
+.c{position:relative;height:28px;margin:1px;border-radius:4px;display:grid;place-items:center;font-size:11px;font-weight:500;color:#505055;animation:pop .5s var(--sp) both;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;transform:translateY(5px) scale(.9)}}
+.c[data-s=O]{background:#242427;color:var(--mu)}
+.c[data-s=L]{background:#242427 var(--hatch);color:var(--t2)}
+.c[data-s=H]{background:var(--dots);color:var(--mu);box-shadow:inset 0 0 0 1px var(--h)}
+.c[data-s=C]{box-shadow:inset 0 0 0 1px var(--mu);color:var(--t2)}
+.sun{box-shadow:-2px 0 0 -1px var(--h)}
+.c.fl::after{content:"";position:absolute;inset:0;background:#fff;border-radius:4px;animation:fl .8s var(--sp) forwards}
+.c.fl span{animation:mo .35s var(--sp)}
+@keyframes fl{from{opacity:.75}to{opacity:0}}@keyframes mo{from{transform:translateY(7px);opacity:0}}
+.c.tc{height:30px;color:var(--t2);background:#2A2A2D}
+.c.tc.gap{background:#fff;color:#000;font-weight:600;animation:gp .5s var(--sp)}
+@keyframes gp{from{transform:scale(.7)}60%{transform:scale(1.12)}}
+.tl{font-size:11px;color:var(--t2);padding-right:6px}.tl b{display:block;color:var(--tx);font-weight:500;font-size:12px}
+.cap{min-height:52px;padding:14px 16px;border-top:1px solid var(--h);font-size:13px;color:var(--t2);transition:opacity .25s,transform .35s var(--sp)}
+.cap.sw{opacity:0;transform:translateY(4px)}.cap b{color:#fff;font-weight:500}
+.bk{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--sp)}.bk.on{grid-template-rows:1fr}
+.bk>div{overflow:hidden}.bk ol{list-style:none;padding:0 16px 14px;font-size:12px;display:grid;gap:6px;color:var(--t2)}
+.bk li{display:flex;gap:10px;padding:8px 10px;background:var(--r);border-radius:6px}.bk li.x{color:var(--mu);text-decoration:line-through;text-decoration-color:#55555a}
+.bk li b{color:#fff;font-weight:500}
+/* sections */
+section{padding:96px 0;border-top:1px solid var(--h)}
+h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;line-height:1.1;font-weight:600;max-width:640px}
+.sub{color:var(--t2);max-width:520px;margin-top:16px}
+.two{display:grid;grid-template-columns:4fr 7fr;gap:56px;align-items:start}
+.panel{background:var(--s);border:1px solid var(--h);border-radius:12px;padding:20px 16px 16px;position:relative;overflow:hidden}
+.panel .g{min-width:460px}
+.sweep{position:absolute;top:0;bottom:0;left:128px;width:1px;background:#fff;opacity:.7;animation:sw 7s linear infinite}
+@keyframes sw{from{transform:translateX(0)}to{transform:translateX(calc(var(--sw,330px)))}}
+.panel:hover .sweep{animation-play-state:paused}
+.req{background:#2A2A2D;color:var(--t2)}.nreq{background:var(--dots);box-shadow:inset 0 0 0 1px var(--h)}
+.key{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--mu)}
+.key span{display:flex;gap:7px;align-items:center}.key i{width:16px;height:16px;border-radius:3px;display:inline-block}
+/* tape */
+.tp{display:grid;grid-template-columns:150px repeat(14,minmax(22px,1fr)) 54px;gap:4px;align-items:end;min-width:520px;margin-bottom:12px}
+.tp .t{height:34px;display:flex;align-items:flex-end}
+.tp .t i{width:100%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:500;height:100%;transform-origin:bottom;transform:scaleY(0);transition:transform .7s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i)*35ms);background:#B4B4B8;color:#000;border-radius:3px}
+.in .t i{transform:scaleY(1)}
+.t i.lo{background:transparent;box-shadow:inset 0 0 0 1px var(--t2);color:var(--t2);height:55%}
+.t i.z{background:#fff;color:#000;font-weight:600}
+.t i.n{background:var(--dots);box-shadow:inset 0 0 0 1px var(--h);height:30%;color:transparent}
+.tp .rq{font-size:12px;text-align:right;color:var(--t2)}
+/* views */
+.seg{display:inline-flex;position:relative;background:var(--s);border:1px solid var(--h);border-radius:9px;padding:3px;margin-top:32px;flex-wrap:wrap}
+.seg button{position:relative;z-index:1;background:none;border:0;color:var(--mu);font:500 13px Geist,sans-serif;padding:8px 16px;cursor:pointer;transition:color .25s}
+.seg button[aria-selected=true]{color:#000}
+.thumb{position:absolute;top:3px;bottom:3px;left:0;background:#fff;border-radius:6px;transition:transform .45s var(--sp),width .45s var(--sp)}
+.vw{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:40px;min-height:150px}
+.vw h3{font-size:22px;letter-spacing:-.02em;font-weight:500;transition:opacity .25s,transform .4s var(--sp)}
+.vw p{color:var(--t2);transition:opacity .25s .05s,transform .4s .05s var(--sp)}
+.vw.sw h3,.vw.sw p{opacity:0;transform:translateY(8px)}
+.mini{background:var(--s);border:1px solid var(--h);border-radius:10px;padding:16px;display:grid;gap:5px;align-content:center}
+.mini div{display:grid;grid-template-columns:70px repeat(14,1fr);gap:3px;align-items:center;font-size:10px;color:var(--mu)}
+.mini div i{height:12px;border-radius:2px;background:#2A2A2D;transition:background .4s var(--sp),transform .4s var(--sp)}
+.mini div i.k{background:#B4B4B8}
+/* features */
+.fl2{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.f{position:relative;padding:28px 0;border-top:1px solid var(--h)}
+.f::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:0;background:#fff;transition:width .6s var(--sp)}
+.f:hover::before{width:100%}
+.f h3{font-size:17px;font-weight:500;letter-spacing:-.01em;margin-bottom:6px}.f p{color:var(--t2);font-size:14px}
+.f code{font:12px "Geist Mono",monospace;background:var(--r);padding:1px 6px;border-radius:4px;color:var(--tx)}
+.end{text-align:left;padding:112px 0 120px}.end h2{max-width:720px;font-size:clamp(32px,4.4vw,52px)}
+footer{border-top:1px solid var(--h);padding:28px 0;color:var(--mu);font-size:13px}
+@media(max-width:860px){.hero,.two,.vw,.fl2{grid-template-columns:1fr}.hero{padding:56px 0}nav .links a:not(.btn){display:none}.panel{overflow-x:auto}.sweep{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="logo" href="#top" aria-label="Smart Roster home"><i><b></b><b></b><b></b><b></b><b></b><b></b></i>Smart Roster</a>
+  <div class="links"><a href="#how">How it works</a><a href="#cover">Coverage</a><a href="#views">Views</a><a href="#features">Features</a><a class="btn p" href="#">Open the app</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <h1>A roster that never hides a gap.</h1>
+    <p class="lead">Plan monthly schedules for 30+ people across 20+ brands. Every uncovered day is flagged, explained in plain English, and comes with a fix you can apply in one click.</p>
+    <div class="cta"><a class="btn p" href="#">Open the live app</a><a class="btn g" href="#how">See how it works</a></div>
+    <div class="facts"><div><b class="m">34</b>specialists</div><div><b class="m">5</b>pods</div><div><b class="m">0</b>silent gaps</div></div>
+  </div>
+  <div class="win" role="img" aria-label="Animated demo: leave is added for the only person on a brand, a coverage gap appears, and a backup is applied to close it.">
+    <div class="bar m"><span>March 2026, draft</span>
+      <div class="sum"><span>errors <span class="roll" id="nE"><em></em></span></span><span>Kora covered <span class="roll" id="nC"><em></em></span>/14</span></div></div>
+    <div class="scroll"><div class="g" id="grid"></div></div>
+    <div class="bk" id="bk"><div><ol>
+      <li><b>1</b><span><b>Sana</b> same brand. Move her off from 9 Mar to 10 Mar. No new gap.</span></li>
+      <li class="x"><b>2</b><span>Meera same pod. Would leave Vela uncovered on 9 Mar.</span></li></ol></div></div>
+    <div class="cap" id="cap"></div>
+  </div>
+</header>
+</div>
+
+<section id="how"><div class="wrap two">
+  <div>
+    <h2>A brand’s calendar and a person’s schedule are not the same thing.</h2>
+    <p class="sub">A process says which days it must be staffed. An employee’s shift says which days they work. Smart Roster keeps them apart, then checks where they meet.</p>
+    <div class="key"><span><i style="background:#2A2A2D"></i>Must be staffed</span><span><i style="background:var(--dots);box-shadow:inset 0 0 0 1px var(--h)"></i>Process is closed</span></div>
+  </div>
+  <div class="panel" id="cal"><div class="sweep"></div></div>
+</div></section>
+
+<section id="cover"><div class="wrap">
+  <h2>Coverage reads like a timetable.</h2>
+  <p class="sub">One bar per day, with required against actual staff. Solid is covered, outlined is short, white is nobody at all.</p>
+  <div class="panel" id="tape" style="margin-top:40px;overflow-x:auto"></div>
+</div></section>
+
+<section id="views"><div class="wrap">
+  <h2>Five views, one source of truth.</h2>
+  <div class="seg" role="tablist" id="seg"><div class="thumb" id="thumb"></div></div>
+  <div class="vw" id="vw"><div><h3></h3><p></p></div><div class="mini" id="mini" aria-hidden="true"></div></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2>Built so you can explain every decision.</h2>
+  <div class="fl2">
+    <div class="f"><h3>Deterministic generation</h3><p>Weekly offs go to the hardest-to-cover people first: one-person brands and 365-day owners. No one works more than 6 days in a row. Same input, same roster, every time.</p></div>
+    <div class="f"><h3>Instant revalidation</h3><p>Press <code>W</code> <code>O</code> <code>L</code> <code>C</code> <code>H</code> or drag across cells. See the exact coverage change, with <code>Ctrl+Z</code> to undo.</p></div>
+    <div class="f"><h3>Simulate leave</h3><p>Try an absence before approving it. Backups are ranked same brand, then same pod, then floaters, and never create a second gap.</p></div>
+    <div class="f"><h3>Why, on everything</h3><p>Every cell and every issue has a Why popover that quotes the engine’s own decision log in plain sentences.</p></div>
+    <div class="f"><h3>Safe publishing</h3><p>Rosters move from Draft to Pod approved to Published. Errors block publishing unless an owner explicitly overrides.</p></div>
+    <div class="f"><h3>Yours to configure</h3><p>Add brands, processes, pods, holidays and rules from the Data screens. Press <code>Ctrl+K</code> to jump anywhere, and export to CSV.</p></div>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="end" style="border-top:1px solid var(--h)">
+  <h2>Give the only person on a brand a day off, and watch what happens.</h2>
+  <div class="cta" style="margin-top:32px"><a class="btn p" href="#">Open the live app</a><a class="btn g" href="#">View the source on GitHub</a></div>
+</div></div>
+<footer><div class="wrap">Smart Roster. Deterministic, explainable rostering for operations teams.</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const D=[...Array(14)].map((_,i)=>i+2);
+/* roll counter */
+const roll=(el,n)=>{const e=el.firstChild;if(!e.dataset.b){e.innerHTML=[...Array(15)].map((_,i)=>i).join('<br>');e.dataset.b=1}e.style.transform=`translateY(${-n*1.3}em)`};
+/* ---------- hero demo ---------- */
+const P=[["Aarav","Kora, all processes","WWWOWWWWWWOWWW"],["Isha","Nila, support","WWHWWWOWWWWWWO"],["Dev","Nila, NDR","WWHWWWOWWWWWWO"],["Meera","Vela, all processes","WWHWOWWWWOWWWW"],["Sana","Floater, also Kora","WOWWWWWOWWWWCW"]];
+let S;const cells=[];
+const cov=i=>(S[0][i]=='W')+(S[4][i]=='W');
+function build(){
+  S=P.map(p=>p[2].split(''));const g=$('#grid');g.innerHTML='';cells.length=0;
+  g.append(el('div',''));D.forEach((d,i)=>g.append(el('div','dh m',d)));
+  P.forEach((p,r)=>{const n=el('div','nm');n.innerHTML=p[0]+'<small>'+p[1]+'</small>';g.append(n);cells[r]=[];
+    S[r].forEach((s,i)=>{const c=el('div','c m'+(i==6?' sun':''),'<span>'+(s=='W'?'':s)+'</span>');c.dataset.s=s;c.style.setProperty('--d',(r*50+i*14)/1000+'s');g.append(c);cells[r][i]=c})});
+  const t=el('div','tl');t.innerHTML='<b>Kora</b>needs 1 a day';g.append(t);cells.t=[];
+  D.forEach((_,i)=>{const c=el('div','c tc m'+(i==6?' sun':''));c.style.setProperty('--d',(5*50+i*14+80)/1000+'s');g.append(c);cells.t[i]=c});
+  tape();
+}
+function el(t,c,h){const e=document.createElement(t);e.className=c;if(h!=null)e.innerHTML=h;return e}
+function set(r,i,s,flash=true){S[r][i]=s;const c=cells[r][i];c.dataset.s=s;c.innerHTML='<span>'+(s=='W'?'':s)+'</span>';if(flash){c.classList.remove('fl');void c.offsetWidth;c.classList.add('fl')}tape(flash)}
+function tape(anim){let e=0;cells.t.forEach((c,i)=>{const v=cov(i),was=c.classList.contains('gap');c.classList.toggle('gap',v<1);c.textContent=v;e+=v<1;if(v<1&&!was&&anim){c.style.animation='none';void c.offsetWidth;c.style.animation=''}});roll($('#nE'),e);roll($('#nC'),14-e)}
+const say=t=>{const c=$('#cap');c.classList.add('sw');setTimeout(()=>{c.innerHTML=t;c.classList.remove('sw')},220)};
+async function play(){
+  while(true){
+    build();$('#bk').classList.remove('on');say('Roster generated. Aarav’s offs on <b>5</b> and <b>12 Mar</b> are covered by Sana, who is also assigned to Kora.');
+    await sleep(4200);say('Leave approved for <b>Aarav</b> on <b>9 Mar</b>.');await sleep(1400);
+    set(0,7,'L');await sleep(900);
+    say('<b>Error.</b> Kora has nobody on 9 Mar. Aarav is on leave and Sana has her weekly off. Kora has one person on the roster for all processes.');await sleep(3800);
+    $('#bk').classList.add('on');say('Ranked backups. Anyone who would open a new gap is crossed out.');await sleep(3800);
+    say('Applying backup 1.');set(4,7,'W');await sleep(500);set(4,8,'O');await sleep(700);
+    say('Fixed. Sana works 9 Mar and takes 10 Mar off. Kora is covered every day and no new gap was created.');await sleep(5000);
+    if(reduce)return;
+  }
+}
+if(reduce){build();set(0,7,'L',false);set(4,7,'W',false);set(4,8,'O',false);say('Fixed. Sana works 9 Mar and takes 10 Mar off. Kora is covered every day.')}else play();
+/* ---------- calendar vs schedule ---------- */
+(()=>{const p=$('#cal'),g=el('div','g');p.prepend(g);
+ const sch="WWHWWWOWWWWWWO".split(''),closed=[2,6,13];
+ g.append(el('div',''));D.forEach(d=>g.append(el('div','dh m',d)));
+ const rows=[['Nila support<small>calendar: off Sundays and holidays</small>',i=>closed.includes(i)?'nreq':'req',()=>'' ],['Isha<small>her schedule</small>',i=>'',i=>sch[i]=='W'?'W':sch[i]],['Result<small>required and working</small>',i=>closed.includes(i)?'nreq':'req',i=>closed.includes(i)?'':'1']];
+ rows.forEach((r,ri)=>{const n=el('div','nm',r[0]);g.append(n);D.forEach((_,i)=>{const c=el('div','c m '+r[1](i),'<span>'+r[2](i)+'</span>');if(ri==1){c.dataset.s=sch[i];c.className='c m'}if(ri==2&&!closed.includes(i)){c.style.background='#B4B4B8';c.style.color='#000'}c.style.animation='none';g.append(c)})});
+ const w=()=>p.style.setProperty('--sw',(g.offsetWidth-112)+'px');w();addEventListener('resize',w);
+})();
+/* ---------- coverage tape ---------- */
+(()=>{const T=[['Kora','1 / 1',i=>[1,'1']],['Nila support','2 / 2',i=>i==6||i==13||i==2?[0,'']:i==9?[2,'1']:[1,'2']],['Vela retention','1 / 1',i=>i==2?[0,'']:i==4?[3,'0']:[1,'1']]];
+ const p=$('#tape');T.forEach(t=>{const r=el('div','tp');r.append(el('div','tl','<b>'+t[0]+'</b>'));D.forEach((_,i)=>{const[k,v]=t[2](i),c=el('div','t'),b=el('i',k==2?'lo':k==3?'z':k==0?'n':'',v);b.style.setProperty('--i',i);c.append(b);r.append(c)});r.append(el('div','rq m',t[1]));p.append(r)});
+ new IntersectionObserver((e,o)=>e.forEach(x=>{if(x.isIntersecting){p.classList.add('in');o.disconnect()}}),{threshold:.4}).observe(p)})();
+/* ---------- views ---------- */
+(()=>{const V=[['Company','The whole month for every person, grouped by pod. Gaps are marked on the date header so nothing hides inside a long grid.',0],['Pod','One pod lead’s team. See who is working, who is off, and which of their brands are thin.',1],['Brand','Daily coverage bars for each process, required against actual, with the people assigned.',2],['Process','Staffing and working pattern for one process, including shared processes with two or more people.',3],['Employee','A personal calendar: working days, offs, holidays, approved leave, and the decision log behind each.',4]];
+ const seg=$('#seg'),th=$('#thumb'),vw=$('#vw'),mini=$('#mini');let cur=0;
+ const pat=[[3,7,1],[5,2,6],[9,4,3],[2,8,5],[6,1,9]];
+ V.forEach((v,i)=>{const b=el('button','',v[0]);b.role='tab';b.setAttribute('aria-selected',i==0);seg.append(b);b.onclick=()=>go(i)});
+ const bs=[...seg.querySelectorAll('button')];
+ function mv(){const b=bs[cur];th.style.width=b.offsetWidth+'px';th.style.transform=`translateX(${b.offsetLeft-3}px)`}
+ function paint(){mini.innerHTML='';[0,1,2,3,4].forEach(r=>{const row=el('div','','<span>'+(['Aarav','Isha','Dev','Meera','Sana'][r])+'</span>');for(let i=0;i<14;i++){const k=el('i',((i*pat[cur][r%3]+r*(cur+2))%5>0)?'k':'');k.style.transitionDelay=(r*30+i*8)+'ms';row.append(k)}mini.append(row)})}
+ function go(i){cur=i;bs.forEach((b,j)=>b.setAttribute('aria-selected',j==i));mv();vw.classList.add('sw');setTimeout(()=>{vw.querySelector('h3').textContent=V[i][0];vw.querySelector('p').textContent=V[i][1];paint();vw.classList.remove('sw')},200)}
+ go(0);document.fonts.ready.then(mv);addEventListener('resize',mv)})();
+</script>
+</body>
+</html>

@@ -23,6 +23,7 @@ import { cellKey } from '../engine/types';
 import { revalidateIncremental, validateRoster } from '../engine/validate';
 
 export type RosterViewMode = 'company' | 'pod' | 'brand' | 'process' | 'employee';
+export type AppStage = 'intro' | 'landing' | 'app';
 
 export interface ToastItem {
   id: string;
@@ -64,6 +65,7 @@ interface RosterState {
   publishSettleId: number;
 
   theme: 'dark' | 'light';
+  appStage: AppStage;
   activeView: RosterViewMode;
   selectedPodId: string;
   selectedEmployeeId: string;
@@ -81,6 +83,7 @@ interface RosterState {
 
   setTheme: (theme: 'dark' | 'light') => void;
   toggleTheme: () => void;
+  setAppStage: (stage: AppStage) => void;
   setActiveView: (view: RosterViewMode) => void;
   setSelectedPodId: (podId: string) => void;
   setSelectedEmployeeId: (employeeId: string) => void;
@@ -178,6 +181,7 @@ export const useRosterStore = create<RosterState>()(
         publishSettleId: 0,
 
         theme: 'dark',
+        appStage: typeof window !== 'undefined' && window.location.hash === '#app' ? 'app' : 'intro',
         activeView: 'company',
         selectedPodId: initial.pods[0]?.id ?? 'pod-alpha',
         selectedEmployeeId: initial.employees[0]?.id ?? 'emp-01',
@@ -195,6 +199,7 @@ export const useRosterStore = create<RosterState>()(
 
         setTheme: (theme) => set({ theme }),
         toggleTheme: () => set((s) => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
+        setAppStage: (appStage) => set({ appStage }),
         setActiveView: (activeView) => set({ activeView }),
         setSelectedPodId: (selectedPodId) => set({ selectedPodId }),
         setSelectedEmployeeId: (selectedEmployeeId) => set({ selectedEmployeeId }),
@@ -453,7 +458,7 @@ export const useRosterStore = create<RosterState>()(
       };
     },
     {
-      name: 'graphite-roster-v1',
+      name: 'virk-roster-v1',
       partialize: (state) => ({
         pods: state.pods, employees: state.employees, brands: state.brands, processes: state.processes,
         assignments: state.assignments, absences: state.absences, holidays: state.holidays,
