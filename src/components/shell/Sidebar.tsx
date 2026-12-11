@@ -33,7 +33,7 @@ export function Sidebar() {
       <div className={styles.header}>
         <div className={styles.brand}>
           <span className={styles.mark}>V</span>
-          {!sidebarCollapsed && <div className={styles.brandText}><span className={styles.brandTitle}>VIRK</span><span className={styles.brandSub}>Smart Roster</span></div>}
+          {!sidebarCollapsed && <div className={styles.brandText}><span className={styles.brandTitle}>COVRD</span><span className={styles.brandSub}>Smart Roster</span></div>}
         </div>
         <button type="button" className={styles.iconBtn} onClick={toggleSidebar} aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
           {sidebarCollapsed ? <PanelLeftOpen size={15} /> : <PanelLeftClose size={15} />}
@@ -93,13 +93,13 @@ export function Sidebar() {
       </div>
 
       <div className={styles.footer}>
-        <button type="button" className={styles.footerBtn} onClick={() => setAppStage('landing')}>
+        <button type="button" className={styles.footerBtn} onClick={() => { window.history.pushState({}, '', '/'); setAppStage('landing'); }}>
           <ArrowLeft size={14} />
           {!sidebarCollapsed && <span>Landing Page</span>}
         </button>
         <button type="button" className={styles.footerBtn} onClick={toggleTheme}>
           {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
-          {!sidebarCollapsed && <span>{theme === 'dark' ? 'Light VIRK' : 'Dark VIRK'}</span>}
+          {!sidebarCollapsed && <span>{theme === 'dark' ? 'Light COVRD' : 'Dark COVRD'}</span>}
         </button>
         <button type="button" className={styles.footerBtn} onClick={resetToSampleData}>
           <RotateCcw size={14} />

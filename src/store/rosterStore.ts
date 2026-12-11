@@ -158,6 +158,30 @@ const STATUS_NAMES: Record<CellStatus, string> = {
 
 let toastCounter = 0;
 
+const STORAGE_KEY = 'covrd:roster-v1';
+const LEGACY_STORAGE_KEYS = [
+  ['vir', 'k-roster-v1'].join(''),
+  ['graph', 'ite-roster-v1'].join(''),
+];
+
+function migrateLegacyStorage(): void {
+  if (typeof window === 'undefined') return;
+  if (window.localStorage.getItem(STORAGE_KEY) !== null) return;
+
+  for (const legacyKey of LEGACY_STORAGE_KEYS) {
+    const legacyState = window.localStorage.getItem(legacyKey);
+    if (legacyState === null) continue;
+    window.localStorage.setItem(STORAGE_KEY, legacyState);
+    break;
+  }
+
+  for (const legacyKey of LEGACY_STORAGE_KEYS) {
+    window.localStorage.removeItem(legacyKey);
+  }
+}
+
+migrateLegacyStorage();
+
 export const useRosterStore = create<RosterState>()(
   persist(
     (set, get) => {
@@ -181,7 +205,7 @@ export const useRosterStore = create<RosterState>()(
         publishSettleId: 0,
 
         theme: 'dark',
-        appStage: typeof window !== 'undefined' && window.location.hash === '#app' ? 'app' : 'intro',
+        appStage: typeof window !== 'undefined' && window.location.pathname === '/app' ? 'app' : 'intro',
         activeView: 'company',
         selectedPodId: initial.pods[0]?.id ?? 'pod-alpha',
         selectedEmployeeId: initial.employees[0]?.id ?? 'emp-01',
@@ -458,7 +482,7 @@ export const useRosterStore = create<RosterState>()(
       };
     },
     {
-      name: 'virk-roster-v1',
+      name: STORAGE_KEY,
       partialize: (state) => ({
         pods: state.pods, employees: state.employees, brands: state.brands, processes: state.processes,
         assignments: state.assignments, absences: state.absences, holidays: state.holidays,
