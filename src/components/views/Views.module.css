@@ -33,7 +33,7 @@
 .tapeNums { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--text-muted); white-space: nowrap; }
 .tapeNumsZero { color: var(--text-primary); font-weight: 600; }
 .empStatsGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
-@media (max-width: 960px) { .empStatsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1240px) { .empStatsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .statCard { padding: 10px 12px; border-radius: var(--radius-panel); border: 1px solid var(--border-hairline); background: var(--bg-surface); display: flex; flex-direction: column; gap: 4px; }
 .statVal { font-family: var(--font-mono); font-size: 20px; font-weight: 600; color: var(--text-primary); }
 .monthCalGrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
