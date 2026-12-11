@@ -1,135 +1,115 @@
-import { ArrowRight, Volume2, VolumeX } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { EASE_OUT } from '../../motion/presets';
 import styles from './IntroSplash.module.css';
 
 interface IntroSplashProps {
+  onFadeStart?: () => void;
   onComplete: () => void;
 }
 
-export function IntroSplash({ onComplete }: IntroSplashProps) {
+type SplashMode = 'video' | 'poster' | 'wordmark';
+
+const INTRO_SEEN_KEY = 'covrd:intro-seen';
+const FALLBACK_DELAY_MS = 1000;
+
+export function IntroSplash({ onFadeStart, onComplete }: IntroSplashProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [muted, setMuted] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const completeTimer = useRef<number | null>(null);
+  const closingRef = useRef(false);
+  const onFadeStartRef = useRef(onFadeStart);
+  const onCompleteRef = useRef(onComplete);
+  onFadeStartRef.current = onFadeStart;
+  onCompleteRef.current = onComplete;
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
+  const [mode, setMode] = useState<SplashMode>(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'wordmark'
+      : 'video',
+  );
+  const [isClosing, setIsClosing] = useState(false);
 
-    let cancelled = false;
-    const startPlayback = async () => {
-      try {
-        // Attempt playback with sound first
-        video.muted = false;
-        setMuted(false);
-        await video.play();
-      } catch {
-        if (cancelled) return;
-        // Browser blocked unmuted autoplay before gesture: play muted and offer instant unmute
-        video.muted = true;
-        setMuted(true);
-        try {
-          await video.play();
-        } catch {
-          // If video fails completely, leave skip button ready
-        }
-      }
-    };
-
-    void startPlayback();
-    return () => {
-      cancelled = true;
-    };
+  const complete = useCallback(() => {
+    if (closingRef.current) return;
+    closingRef.current = true;
+    window.sessionStorage.setItem(INTRO_SEEN_KEY, 'true');
+    setIsClosing(true);
+    onFadeStartRef.current?.();
+    window.setTimeout(() => onCompleteRef.current(), 400);
   }, []);
 
-  const toggleSound = async (e: React.MouseEvent) => {
-    e.stopPropagation();
-    const video = videoRef.current;
-    if (!video) return;
-    const nextMuted = !video.muted;
-    video.muted = nextMuted;
-    setMuted(nextMuted);
-    if (video.paused) {
-      try {
-        await video.play();
-      } catch {
-        // ignore
+  const triggerFallback = useCallback((nextMode: 'poster' | 'wordmark') => {
+    if (closingRef.current || completeTimer.current !== null) return;
+    setMode(nextMode);
+    completeTimer.current = window.setTimeout(complete, FALLBACK_DELAY_MS);
+  }, [complete]);
+
+  useEffect(() => {
+    const alreadySeen = window.sessionStorage.getItem(INTRO_SEEN_KEY) === 'true';
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (alreadySeen) {
+      onFadeStartRef.current?.();
+      onCompleteRef.current();
+      return undefined;
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') complete();
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    if (reduceMotion) {
+      triggerFallback('wordmark');
+    } else {
+      const video = videoRef.current;
+      if (video) {
+        void video.play().catch(() => triggerFallback('poster'));
       }
     }
-  };
 
-  const handleSurfaceClick = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.muted) {
-      video.muted = false;
-      setMuted(false);
-      if (video.paused) void video.play();
-    }
-  };
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      if (completeTimer.current !== null) {
+        window.clearTimeout(completeTimer.current);
+        completeTimer.current = null;
+      }
+    };
+  }, [complete, triggerFallback]);
 
   return (
-    <motion.div
+    <motion.section
       className={styles.splash}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.01 }}
+      initial={{ opacity: 1 }}
+      animate={{ opacity: isClosing ? 0 : 1 }}
       transition={{ duration: 0.4, ease: EASE_OUT }}
-      onClick={handleSurfaceClick}
-      role="region"
-      aria-label="VIRK intro animation"
+      aria-label="COVRD introduction"
     >
-      <video
-        ref={videoRef}
-        className={styles.video}
-        src="/intro.mp4"
-        playsInline
-        preload="auto"
-        onEnded={onComplete}
-        onTimeUpdate={() => {
-          const v = videoRef.current;
-          if (v && v.duration > 0) {
-            setProgress((v.currentTime / v.duration) * 100);
-          }
-        }}
-      />
-
-      <div className={styles.topBar}>
-        <div className={styles.brandBadge}>
-          <span className={styles.markGrid} aria-hidden="true">
-            <span /><span /><span /><span /><span /><span />
-          </span>
-          <span>VIRK · Smart Roster</span>
-        </div>
-      </div>
-
-      <div className={styles.bottomBar}>
-        <button
-          type="button"
-          className={styles.ctrlBtn}
-          onClick={toggleSound}
+      {mode === 'video' && (
+        <video
+          ref={videoRef}
+          className={styles.video}
+          muted
+          playsInline
+          autoPlay
+          preload="auto"
+          poster="/media/intro-poster.jpg"
+          onEnded={complete}
+          onError={() => triggerFallback('poster')}
         >
-          {muted ? <VolumeX size={14} /> : <Volume2 size={14} />}
-          <span>{muted ? 'Enable Sound' : 'Sound On'}</span>
-        </button>
+          <source src="/media/intro.webm" type="video/webm" />
+          <source src="/media/intro.mp4" type="video/mp4" onError={() => triggerFallback('poster')} />
+        </video>
+      )}
+      {mode === 'poster' && (
+        <img src="/media/intro-poster.jpg" alt="COVRD" className={styles.video} />
+      )}
+      {mode === 'wordmark' && <div className={styles.wordmark}>COVRD</div>}
 
-        <button
-          type="button"
-          className={`${styles.ctrlBtn} ${styles.skipBtn}`}
-          onClick={(e) => {
-            e.stopPropagation();
-            onComplete();
-          }}
-        >
-          <span>Skip Intro</span>
-          <ArrowRight size={14} />
-        </button>
-      </div>
-
-      <div className={styles.progressTrack} aria-hidden="true">
-        <div className={styles.progressFill} style={{ width: `${progress}%` }} />
-      </div>
-    </motion.div>
+      <button type="button" className={styles.skipButton} onClick={complete}>
+        <span>Skip</span>
+        <ArrowRight size={14} aria-hidden="true" />
+      </button>
+    </motion.section>
   );
 }

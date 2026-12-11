@@ -4,8 +4,9 @@ import { EASE_OUT } from '../../motion/presets';
 import './LandingPage.css';
 
 interface LandingPageProps {
-  onEnterApp: () => void;
   onReplayIntro: () => void;
+  onEnterApp?: () => void;
+  logoRevealed?: boolean;
 }
 
 const DAYS = Array.from({ length: 14 }, (_, i) => i + 2);
@@ -67,7 +68,19 @@ const TAPE_ROWS: Array<{
   },
 ];
 
-export function LandingPage({ onEnterApp, onReplayIntro }: LandingPageProps) {
+export function LandingPage({
+  onReplayIntro,
+  onEnterApp,
+  logoRevealed = true,
+}: LandingPageProps) {
+  const handleAppClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!onEnterApp) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    onEnterApp();
+  };
   const [gridState, setGridState] = useState<string[][]>(() => HERO_PEOPLE.map((p) => p.seq.split('')));
   const [flashCell, setFlashCell] = useState<string | null>(null);
   const [showBackups, setShowBackups] = useState(false);
@@ -80,7 +93,6 @@ export function LandingPage({ onEnterApp, onReplayIntro }: LandingPageProps) {
   const tapeRef = useRef<HTMLDivElement>(null);
 
   const [activeViewIdx, setActiveViewIdx] = useState(0);
-  const [viewSw, setViewSw] = useState(false);
   const segRef = useRef<HTMLDivElement>(null);
   const [thumbStyle, setThumbStyle] = useState<{ width: number; x: number }>({ width: 88, x: 0 });
 
@@ -207,14 +219,11 @@ export function LandingPage({ onEnterApp, onReplayIntro }: LandingPageProps) {
   }, [activeViewIdx]);
 
   const handleSelectView = (idx: number) => {
-    setViewSw(true);
-    window.setTimeout(() => {
-      setActiveViewIdx(idx);
-      setViewSw(false);
-    }, 180);
+    setActiveViewIdx(idx);
   };
 
-  const koraCoverage = DAYS.map((_, i) => (gridState[0][i] === 'W' ? 1 : 0) + (gridState[4][i] === 'W' ? 1 : 0));
+  const hasKoraGap = gridState[0][7] === 'L' && gridState[4][7] !== 'W';
+  const koraCoverage = DAYS.map((_, i) => (i === 7 && hasKoraGap ? 0 : 1));
   const errorCount = koraCoverage.filter((v) => v < 1).length;
   const coveredCount = 14 - errorCount;
 
@@ -223,18 +232,21 @@ export function LandingPage({ onEnterApp, onReplayIntro }: LandingPageProps) {
 
   return (
     <motion.div
-      className="virk-landing-scroll"
-      initial={{ opacity: 0, y: 8 }}
+      className="covrd-landing-scroll"
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.35, ease: EASE_OUT }}
     >
-      <div className="virk-landing">
+      <div className="covrd-landing">
         <div className="wrap">
           <nav>
-            <a className="logo" href="#top" aria-label="VIRK home">
-              <i><b /><b /><b /><b /><b /><b /></i>
-              <span>VIRK</span>
+            <a
+              className={`logo ${logoRevealed ? 'is-revealed' : 'is-hidden'}`}
+              href="#top"
+              aria-label="COVRD home"
+            >
+              <i><b /><b /><b /><b /><b /><b /><b /><b /><b /></i>
+              <span>COVRD</span>
             </a>
             <div className="links">
               <a href="#how">How it works</a>
@@ -248,9 +260,9 @@ export function LandingPage({ onEnterApp, onReplayIntro }: LandingPageProps) {
               >
                 Replay intro
               </button>
-              <button type="button" className="btn p" onClick={onEnterApp}>
-                Open the app
-              </button>
+              <a className="btn p" href="/app" onClick={handleAppClick}>
+                Open the live app
+              </a>
             </div>
           </nav>
 
@@ -262,9 +274,9 @@ export function LandingPage({ onEnterApp, onReplayIntro }: LandingPageProps) {
                 flagged, explained in plain English, and comes with a fix you can apply in one click.
               </p>
               <div className="cta">
-                <button type="button" className="btn p" onClick={onEnterApp}>
+                <a className="btn p" href="/app" onClick={handleAppClick}>
                   Open the live app
-                </button>
+                </a>
                 <a className="btn g" href="#how">
                   See how it works
                 </a>
@@ -282,26 +294,18 @@ export function LandingPage({ onEnterApp, onReplayIntro }: LandingPageProps) {
               aria-label="Animated demo: leave is added for the only person on a brand, a coverage gap appears, and a backup is applied to close it."
             >
               <div className="bar m">
-                <span>March 2026, draft · VIRK</span>
+                <span>March 2026, draft · COVRD</span>
                 <div className="sum">
                   <span>
                     errors{' '}
                     <span className="roll">
-                      <em style={{ transform: `translateY(${-errorCount * 1.3}em)` }}>
-                        {Array.from({ length: 15 }, (_, n) => (
-                          <span key={n} style={{ display: 'block' }}>{n}</span>
-                        ))}
-                      </em>
+                      <span key={errorCount}>{errorCount}</span>
                     </span>
                   </span>
                   <span>
                     Kora covered{' '}
                     <span className="roll">
-                      <em style={{ transform: `translateY(${-coveredCount * 1.3}em)` }}>
-                        {Array.from({ length: 15 }, (_, n) => (
-                          <span key={n} style={{ display: 'block' }}>{n}</span>
-                        ))}
-                      </em>
+                      <span key={coveredCount}>{coveredCount}</span>
                     </span>
                     /14
                   </span>
@@ -377,7 +381,7 @@ export function LandingPage({ onEnterApp, onReplayIntro }: LandingPageProps) {
               <h2>A brand’s calendar and a person’s schedule are not the same thing.</h2>
               <p className="sub">
                 A process says which days it must be staffed. An employee’s shift says which days they
-                work. VIRK keeps them apart, then checks where they meet.
+                work. COVRD keeps them apart, then checks where they meet.
               </p>
               <div className="key">
                 <span><i style={{ background: '#2A2A2D' }} />Must be staffed</span>
@@ -479,11 +483,16 @@ export function LandingPage({ onEnterApp, onReplayIntro }: LandingPageProps) {
               ))}
             </div>
 
-            <div className={`vw ${viewSw ? 'sw' : ''}`}>
-              <div>
+            <div className="vw">
+              <motion.div
+                key={activeViewIdx}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.22, ease: EASE_OUT }}
+              >
                 <h3>{VIEWS_DATA[activeViewIdx].name}</h3>
                 <p>{VIEWS_DATA[activeViewIdx].desc}</p>
-              </div>
+              </motion.div>
               <div className="mini" aria-hidden="true">
                 {['Aarav', 'Isha', 'Dev', 'Meera', 'Sana'].map((name, r) => (
                   <div key={name}>
@@ -541,9 +550,9 @@ export function LandingPage({ onEnterApp, onReplayIntro }: LandingPageProps) {
           <div className="end" style={{ borderTop: '1px solid var(--h)' }}>
             <h2>Give the only person on a brand a day off, and watch what happens.</h2>
             <div className="cta" style={{ marginTop: 32 }}>
-              <button type="button" className="btn p" onClick={onEnterApp}>
+              <a className="btn p" href="/app" onClick={handleAppClick}>
                 Open the live app
-              </button>
+              </a>
               <a
                 className="btn g"
                 href="https://github.com/virajthukrul0404-stack/Datastraw-Project"
@@ -557,7 +566,7 @@ export function LandingPage({ onEnterApp, onReplayIntro }: LandingPageProps) {
         </div>
 
         <footer className="wrap">
-          <span>VIRK. Deterministic, explainable rostering for operations teams.</span>
+          <span>COVRD. Deterministic, explainable rostering for operations teams.</span>
           <button type="button" onClick={onReplayIntro} style={{ color: 'var(--t2)' }}>
             Replay intro video
           </button>
