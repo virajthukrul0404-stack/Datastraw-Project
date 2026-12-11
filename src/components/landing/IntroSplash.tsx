@@ -9,7 +9,7 @@ interface IntroSplashProps {
   onComplete: () => void;
 }
 
-type SplashMode = 'video' | 'poster' | 'wordmark';
+type SplashMode = 'video' | 'poster';
 
 const INTRO_SEEN_KEY = 'covrd:intro-seen';
 const FALLBACK_DELAY_MS = 1000;
@@ -23,11 +23,7 @@ export function IntroSplash({ onFadeStart, onComplete }: IntroSplashProps) {
   onFadeStartRef.current = onFadeStart;
   onCompleteRef.current = onComplete;
 
-  const [mode, setMode] = useState<SplashMode>(() =>
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? 'wordmark'
-      : 'video',
-  );
+  const [mode, setMode] = useState<SplashMode>('video');
   const [isClosing, setIsClosing] = useState(false);
 
   const complete = useCallback(() => {
@@ -39,15 +35,14 @@ export function IntroSplash({ onFadeStart, onComplete }: IntroSplashProps) {
     window.setTimeout(() => onCompleteRef.current(), 400);
   }, []);
 
-  const triggerFallback = useCallback((nextMode: 'poster' | 'wordmark') => {
+  const triggerFallback = useCallback(() => {
     if (closingRef.current || completeTimer.current !== null) return;
-    setMode(nextMode);
+    setMode('poster');
     completeTimer.current = window.setTimeout(complete, FALLBACK_DELAY_MS);
   }, [complete]);
 
   useEffect(() => {
     const alreadySeen = window.sessionStorage.getItem(INTRO_SEEN_KEY) === 'true';
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (alreadySeen) {
       onFadeStartRef.current?.();
       onCompleteRef.current();
@@ -59,13 +54,10 @@ export function IntroSplash({ onFadeStart, onComplete }: IntroSplashProps) {
     };
     window.addEventListener('keydown', onKeyDown);
 
-    if (reduceMotion) {
-      triggerFallback('wordmark');
-    } else {
-      const video = videoRef.current;
-      if (video) {
-        void video.play().catch(() => triggerFallback('poster'));
-      }
+    const video = videoRef.current;
+    if (video) {
+      video.muted = true;
+      void video.play().catch(triggerFallback);
     }
 
     return () => {
@@ -95,16 +87,15 @@ export function IntroSplash({ onFadeStart, onComplete }: IntroSplashProps) {
           preload="auto"
           poster="/media/intro-poster.jpg"
           onEnded={complete}
-          onError={() => triggerFallback('poster')}
+          onError={triggerFallback}
         >
           <source src="/media/intro.webm" type="video/webm" />
-          <source src="/media/intro.mp4" type="video/mp4" onError={() => triggerFallback('poster')} />
+          <source src="/media/intro.mp4" type="video/mp4" onError={triggerFallback} />
         </video>
       )}
       {mode === 'poster' && (
         <img src="/media/intro-poster.jpg" alt="COVRD" className={styles.video} />
       )}
-      {mode === 'wordmark' && <div className={styles.wordmark}>COVRD</div>}
 
       <button type="button" className={styles.skipButton} onClick={complete}>
         <span>Skip</span>
