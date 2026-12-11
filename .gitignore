@@ -4,3 +4,8 @@ dist
 .env.local
 *.log
 .DS_Store
+
+.vercel
+videos/*.mp4
+videos/*.mov
+videos/*.webm

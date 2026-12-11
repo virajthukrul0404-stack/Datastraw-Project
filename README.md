@@ -1,6 +1,6 @@
-# VIRK — Smart Roster Management System
+# COVRD — Smart Roster Management System
 
-A deterministic, explainable, monochrome roster scheduling and conflict-detection web application for multi-brand customer-experience operations teams. Includes a full-screen video intro with sound, an interactive monochrome landing page, and the live VIRK workspace.
+A deterministic, explainable, monochrome roster scheduling and conflict-detection web application for multi-brand customer-experience operations teams. Includes a full-screen muted video intro, an interactive monochrome landing page, and the live COVRD workspace.
 
 ## Setup & Local Development
 
@@ -34,13 +34,13 @@ Copy `.env.example` to `.env` if you want to customize default environment metad
   - `validate.ts`: Full & incremental revalidation (`revalidateIncremental`), separating hard `ERROR`s from soft `WARNING`s and attaching actionable `SuggestedResolution`s.
   - `backups.ts`: Ranked backup recommender (`Same Brand > Same Pod > Floater > Other Pod`) excluding gap-creating or >6-day-streak candidates.
 - `/src/store` — Zustand store (`rosterStore.ts`) with `localStorage` persistence and 30-step Undo/Redo history.
-- `/src/components` — Monochrome **VIRK** UI (`IntroSplash`, `LandingPage`, `Sidebar`, `Toolbar`, `CommandPalette`, `RosterGrid`, 5 views, `IssuesPanel`, `HowItWorksPanel`, `DataManagerSheet`, `PublishSheet`, `SimulateLeaveModal`).
+- `/src/components` — Monochrome **COVRD** UI (`IntroSplash`, `LandingPage`, `Sidebar`, `Toolbar`, `CommandPalette`, `RosterGrid`, 5 views, `IssuesPanel`, `HowItWorksPanel`, `DataManagerSheet`, `PublishSheet`, `SimulateLeaveModal`).
 
 ---
 
 ## Approach Note
 
-The core principle behind VIRK is **never hiding an impossible constraint behind a green checkmark**. In multi-brand CX operations, ~80% of brands rely on a single specialist whose absence immediately creates a customer-facing gap, while the remaining ~20% share capacity across 2–3 specialists. Rather than running an opaque black-box solver that silently drops constraints or breaks coverage to satisfy off-day preferences, the engine separates each process's **Operating Calendar** (when the brand must be staffed) from each employee's **Schedule** (when they work or rest), places weekly offs deterministically hardest-to-cover first, records a plain-English reason for every override, and surfaces any remaining gaps as explicit `ERROR`s with ranked, non-gap-creating backup fixes.
+The core principle behind COVRD is **never hiding an impossible constraint behind a green checkmark**. In multi-brand CX operations, ~80% of brands rely on a single specialist whose absence immediately creates a customer-facing gap, while the remaining ~20% share capacity across 2–3 specialists. Rather than running an opaque black-box solver that silently drops constraints or breaks coverage to satisfy off-day preferences, the engine separates each process's **Operating Calendar** (when the brand must be staffed) from each employee's **Schedule** (when they work or rest), places weekly offs deterministically hardest-to-cover first, records a plain-English reason for every override, and surfaces any remaining gaps as explicit `ERROR`s with ranked, non-gap-creating backup fixes.
 
 ---
 
