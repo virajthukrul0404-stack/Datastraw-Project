@@ -1,0 +1,5 @@
+.shell { height: 100%; width: 100%; display: flex; background: var(--bg-app); color: var(--text-primary); overflow: hidden; }
+.mainColumn { flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100%; }
+.workspace { flex: 1; min-height: 0; display: flex; overflow: hidden; }
+.canvas { flex: 1; min-width: 0; height: 100%; overflow: auto; padding: 16px; }
+.sideDrawer { width: 340px; flex-shrink: 0; height: 100%; border-left: 1px solid var(--border-hairline); background: var(--bg-surface); overflow-y: auto; padding: 16px; }

@@ -1,0 +1,10 @@
+.cell { position: relative; width: 30px; min-width: 30px; height: 30px; border-right: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; user-select: none; cursor: pointer; color: var(--text-muted); transition: background-color var(--dur-micro) var(--ease-out); }
+.cell:hover { background-color: var(--hover-fill); }
+.cellWork { color: var(--text-muted); }
+.cellSelected { z-index: 4; }
+.selectionRing { position: absolute; inset: 1px; border: 2px solid var(--focus-ring); border-radius: 4px; pointer-events: none; z-index: 5; }
+.inRange { background-color: var(--selection-fill); }
+.flashLayer { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.glyphWrap { position: relative; z-index: 2; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+.errBang { position: absolute; top: 2px; right: 3px; font-size: 9px; font-weight: 600; line-height: 1; z-index: 2; }
+.sundayCol { box-shadow: inset 0 1px 0 var(--border-strong); }

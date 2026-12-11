@@ -1,0 +1,23 @@
+.gridShell { border: 1px solid var(--border-hairline); border-radius: var(--radius-panel); background: var(--bg-surface); overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+.gridScroll { overflow: auto; max-height: calc(100vh - 180px); position: relative; }
+.gridTable { width: max-content; min-width: 100%; display: flex; flex-direction: column; }
+.headerRow { position: sticky; top: 0; z-index: 20; display: flex; background: var(--bg-raised); border-bottom: 1px solid var(--border-hairline); }
+.cornerCell { position: sticky; left: 0; z-index: 25; width: 220px; min-width: 220px; padding: 8px 12px; background: var(--bg-raised); border-right: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); }
+.dayHeader { width: 30px; min-width: 30px; height: 40px; border-right: 1px solid var(--border-hairline); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+.dayHeaderHoliday { background: var(--selection-fill); color: var(--text-primary); }
+.dayHeaderSunday { color: var(--text-secondary); }
+.dayNum { font-size: 11px; font-weight: 500; color: var(--text-primary); }
+.podDivider { display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: var(--bg-app); border-bottom: 1px solid var(--border-hairline); position: sticky; left: 0; }
+.podDividerTitle { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-primary); }
+.podDividerMeta { font-size: 11px; color: var(--text-muted); }
+.empRow { display: flex; align-items: stretch; }
+.empRow:hover .empCell { background: var(--bg-raised); }
+.empCell { position: sticky; left: 0; z-index: 10; width: 220px; min-width: 220px; padding: 0 10px; height: 30px; background: var(--bg-surface); border-right: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between; gap: 6px; text-align: left; transition: background-color var(--dur-micro) var(--ease-out); }
+.empNameWrap { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.empName { font-size: 12px; font-weight: 500; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.roleTag { font-family: var(--font-mono); font-size: 9px; font-weight: 500; padding: 1px 4px; border-radius: 3px; border: 1px solid var(--border-hairline); color: var(--text-muted); flex-shrink: 0; text-transform: uppercase; }
+.brandHint { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 68px; flex-shrink: 0; }
+.bulkBar { padding: 6px 12px; border-bottom: 1px solid var(--border-hairline); background: var(--bg-raised); display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+.bulkActions { display: flex; align-items: center; gap: 6px; }
+.bulkBtn { height: 24px; padding: 0 8px; border-radius: 4px; border: 1px solid var(--border-hairline); background: var(--bg-surface); font-family: var(--font-mono); font-size: 11px; color: var(--text-primary); }
+.bulkBtn:hover { background: var(--selection-fill); }

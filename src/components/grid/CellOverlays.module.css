@@ -1,0 +1,14 @@
+.hoverCard { position: fixed; z-index: 95; width: 268px; padding: 10px 12px; border-radius: var(--radius-panel); background: var(--bg-raised); opacity: 1; border: 1px solid var(--border-strong); box-shadow: var(--shadow-float); pointer-events: none; display: flex; flex-direction: column; gap: 8px; }
+.hcHeader { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.hcName { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+.hcDate { font-size: 11px; color: var(--text-muted); }
+.hcMeta { font-size: 11px; color: var(--text-secondary); }
+.hcProcList { display: flex; flex-direction: column; gap: 4px; padding-top: 6px; border-top: 1px solid var(--border-hairline); }
+.hcProcRow { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--text-secondary); }
+.contextMenu { position: fixed; z-index: 95; min-width: 196px; padding: 4px; border-radius: var(--radius-panel); background: var(--bg-raised); border: 1px solid var(--border-hairline); box-shadow: var(--shadow-float); display: flex; flex-direction: column; gap: 2px; }
+.ctxItem { height: 28px; padding: 0 9px; border-radius: var(--radius-control); display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-secondary); text-align: left; width: 100%; }
+.ctxItem:hover { background: var(--hover-fill); color: var(--text-primary); }
+.ctxDivider { height: 1px; margin: 3px 4px; background: var(--border-hairline); }
+.whyPopover { position: fixed; z-index: 96; width: 310px; padding: 12px; border-radius: var(--radius-panel); background: var(--bg-raised); border: 1px solid var(--border-hairline); box-shadow: var(--shadow-float); display: flex; flex-direction: column; gap: 8px; }
+.whyTitle { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text-primary); }
+.whyItem { font-size: 12px; color: var(--text-secondary); padding: 6px 8px; border-radius: var(--radius-control); background: var(--bg-app); border: 1px solid var(--border-hairline); }

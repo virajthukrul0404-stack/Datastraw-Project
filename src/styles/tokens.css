@@ -1,0 +1,59 @@
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-app: #0b0b0c;
+  --bg-surface: #141415;
+  --bg-raised: #1c1c1e;
+  --bg-vibrancy: rgba(20, 20, 21, 0.78);
+  --bg-backdrop: rgba(0, 0, 0, 0.45);
+  --border-hairline: #2a2a2d;
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text-muted: #8e8e93;
+  --text-secondary: #b4b4b8;
+  --text-primary: #f5f5f7;
+  --strong-inverse: #ffffff;
+  --inverse-text: #0b0b0c;
+  --focus-ring: rgba(255, 255, 255, 0.9);
+  --selection-fill: rgba(255, 255, 255, 0.1);
+  --hover-fill: rgba(255, 255, 255, 0.05);
+  --cell-off-fill: rgba(255, 255, 255, 0.08);
+  --cell-leave-fill: rgba(255, 255, 255, 0.12);
+  --cell-flash: rgba(255, 255, 255, 0.28);
+  --shadow-float: 0 18px 48px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg-app: #f5f5f7;
+  --bg-surface: #ffffff;
+  --bg-raised: #ebebef;
+  --bg-vibrancy: rgba(255, 255, 255, 0.82);
+  --bg-backdrop: rgba(17, 17, 19, 0.32);
+  --border-hairline: #d8d8dc;
+  --border-strong: rgba(17, 17, 19, 0.25);
+  --text-muted: #6e6e73;
+  --text-secondary: #4a4a4f;
+  --text-primary: #111113;
+  --strong-inverse: #111113;
+  --inverse-text: #ffffff;
+  --focus-ring: rgba(17, 17, 19, 0.88);
+  --selection-fill: rgba(17, 17, 19, 0.08);
+  --hover-fill: rgba(17, 17, 19, 0.04);
+  --cell-off-fill: rgba(17, 17, 19, 0.07);
+  --cell-leave-fill: rgba(17, 17, 19, 0.11);
+  --cell-flash: rgba(17, 17, 19, 0.2);
+  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.12), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+}
+
+:root {
+  --font-sans: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Geist', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  --radius-control: 6px;
+  --radius-panel: 10px;
+  --radius-sheet: 12px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-standard: 220ms;
+  --dur-large: 340ms;
+}

@@ -1,0 +1,44 @@
+.viewRoot { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.viewHeader { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.titleGroup { display: flex; flex-direction: column; gap: 2px; }
+.title { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--text-primary); }
+.subtitle { font-size: 12px; color: var(--text-muted); }
+.filterGroup { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.filterBtn { height: 28px; padding: 0 10px; border-radius: var(--radius-control); border: 1px solid var(--border-hairline); background: var(--bg-surface); font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+.filterBtn:hover { background: var(--hover-fill); color: var(--text-primary); }
+.filterBtnActive { background: var(--selection-fill); border-color: var(--border-strong); color: var(--text-primary); }
+.brandList { display: flex; flex-direction: column; gap: 10px; }
+.brandCard { border: 1px solid var(--border-hairline); border-radius: var(--radius-panel); background: var(--bg-surface); overflow: hidden; }
+.brandCardAffected { border-color: var(--border-strong); }
+.brandCardHeader { padding: 10px 14px; border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brandNameRow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.brandName { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.badge { height: 20px; padding: 0 7px; border-radius: 4px; border: 1px solid var(--border-hairline); background: var(--bg-app); font-family: var(--font-mono); font-size: 10px; font-weight: 500; color: var(--text-secondary); display: inline-flex; align-items: center; white-space: nowrap; flex-shrink: 0; }
+.badgeInverted { background: var(--strong-inverse); color: var(--inverse-text); border-color: var(--strong-inverse); }
+.procRow { padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--border-hairline); }
+.procRow:last-child { border-bottom: none; }
+.procTop { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.procTitle { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--text-primary); flex-wrap: wrap; }
+.procStaff { font-size: 11px; color: var(--text-muted); }
+.tapeScroll { overflow-x: auto; padding-bottom: 2px; }
+.tapeRow { display: grid; grid-template-columns: repeat(31, minmax(17px, 1fr)); gap: 2px; }
+.tapeCell { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 3px 1px; border-radius: 4px; border: 1px solid transparent; background: transparent; min-width: 0; }
+.tapeCell:hover { background: var(--hover-fill); border-color: var(--border-hairline); }
+.tapeBarWrap { width: 100%; height: 18px; display: flex; align-items: flex-end; justify-content: center; }
+.tapeBar { width: 100%; max-width: 16px; border-radius: 2px; }
+.tapeCovered { background: var(--text-secondary); }
+.tapeBelowMin { background: transparent; border: 1px solid var(--strong-inverse); }
+.tapeZero { background: var(--strong-inverse); }
+.tapeClosed { width: 4px; height: 4px; border-radius: 999px; background: var(--border-hairline); margin-bottom: 4px; }
+.tapeNums { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--text-muted); white-space: nowrap; }
+.tapeNumsZero { color: var(--text-primary); font-weight: 600; }
+.empStatsGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 960px) { .empStatsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.statCard { padding: 10px 12px; border-radius: var(--radius-panel); border: 1px solid var(--border-hairline); background: var(--bg-surface); display: flex; flex-direction: column; gap: 4px; }
+.statVal { font-family: var(--font-mono); font-size: 20px; font-weight: 600; color: var(--text-primary); }
+.monthCalGrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.calDayCard { padding: 8px; border-radius: var(--radius-control); border: 1px solid var(--border-hairline); background: var(--bg-surface); display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.calDayTop { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+.calStatusPill { height: 22px; padding: 0 8px; border-radius: 4px; border: 1px solid var(--border-hairline); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 11px; font-weight: 500; }
+.decisionList { border: 1px solid var(--border-hairline); border-radius: var(--radius-panel); background: var(--bg-surface); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.decisionItem { padding: 8px 10px; border-radius: var(--radius-control); border: 1px solid var(--border-hairline); background: var(--bg-app); display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--text-secondary); }

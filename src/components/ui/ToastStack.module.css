@@ -1,0 +1,7 @@
+.stack { position: fixed; right: 18px; bottom: 18px; z-index: 120; display: flex; flex-direction: column; gap: 8px; pointer-events: none; max-width: 340px; }
+.toast { pointer-events: auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: var(--radius-panel); background: var(--bg-raised); border: 1px solid var(--border-hairline); box-shadow: var(--shadow-float); color: var(--text-primary); }
+.content { display: flex; flex-direction: column; gap: 2px; }
+.title { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+.detail { font-size: 11px; color: var(--text-muted); }
+.closeBtn { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; color: var(--text-muted); flex-shrink: 0; }
+.closeBtn:hover { background: var(--hover-fill); color: var(--text-primary); }
